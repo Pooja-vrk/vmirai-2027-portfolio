@@ -379,13 +379,15 @@ h1, h2, h3, h4 {
 .hero-grid {
   position: relative;
   z-index: 1;
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 340px);
+  align-items: center;
+  gap: 3.5rem;
 }
 .hero-content {
-  text-align: center;
+  text-align: left;
   padding: 0;
-  max-width: 780px;
+  max-width: none;
   animation: heroFadeUp 0.9s var(--ease) both;
 }
 .hero-inst-badge {
@@ -426,7 +428,7 @@ h1, h2, h3, h4 {
 .hero-title {
   display: flex;
   align-items: baseline;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.75rem;
   margin-bottom: 0.45rem;
   flex-wrap: wrap;
@@ -491,7 +493,7 @@ h1, h2, h3, h4 {
 .hero-meta {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 1rem;
   flex-wrap: wrap;
   margin-bottom: 1.5rem;
@@ -515,9 +517,8 @@ h1, h2, h3, h4 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
-  margin-inline: auto;
   margin-bottom: 1.85rem;
-  max-width: 620px;
+  max-width: 600px;
 }
 .hh-pill {
   background: rgba(15, 23, 72, 0.76);
@@ -547,9 +548,102 @@ h1, h2, h3, h4 {
 .hero-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
   flex-wrap: wrap;
   gap: 0.9rem;
+}
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  animation: heroFadeUp 1s var(--ease) 0.12s both;
+}
+.hero-poster-card {
+  width: 100%;
+  max-width: 340px;
+  background: rgba(15, 23, 72, 0.82);
+  border: 1.5px solid rgba(34, 211, 238, 0.42);
+  border-radius: var(--r-xl);
+  padding: 0.65rem;
+  box-shadow: 0 22px 60px rgba(7, 11, 38, 0.65), 0 0 36px rgba(225, 29, 143, 0.2);
+  text-align: left;
+  transition: transform var(--t-mid), border-color var(--t-mid), box-shadow var(--t-mid);
+}
+.hero-poster-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(247, 201, 72, 0.72);
+  box-shadow: 0 28px 68px rgba(7, 11, 38, 0.72), 0 0 42px rgba(34, 211, 238, 0.28);
+}
+.hero-poster-img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-lg);
+}
+.hpc-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.45rem 0.2rem;
+  font-family: var(--f-head);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #E2E8F0;
+}
+.hpc-action {
+  color: var(--c-gold-bright);
+  font-weight: 700;
+}
+.poster-modal {
+  margin: auto;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-xl);
+  background: var(--c-white);
+  padding: 1rem;
+  max-width: min(92dvw, 760px);
+  max-height: 92dvh;
+  overflow: auto;
+  box-shadow: var(--sh-lg);
+}
+.poster-modal::backdrop {
+  background: rgba(7, 11, 38, 0.82);
+  backdrop-filter: blur(6px);
+}
+.poster-modal-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.poster-modal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-inline: 0.25rem;
+}
+.poster-modal-title {
+  font-family: var(--f-head);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--c-navy);
+}
+.poster-modal-close {
+  font-family: var(--f-head);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--c-navy);
+  background: var(--c-grey);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-full);
+  padding: 0.4rem 1rem;
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+.poster-modal-close:hover {
+  background: var(--c-lavender);
+  border-color: var(--c-purple-muted);
+}
+.poster-modal-img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-md);
 }
 .hero-scroll-cue {
   position: absolute;
@@ -572,6 +666,7 @@ h1, h2, h3, h4 {
   .hero-inst-badge,
   .hero-theme-box,
   .hh-pill,
+  .hero-poster-card,
   .btn-hero {
     border: 1px solid ButtonBorder;
   }
@@ -1094,6 +1189,13 @@ h1, h2, h3, h4 {
 ════════════════════════════════════════════════════════ */
 @media (max-width: 1024px) {
   .section { padding-block: 5rem; }
+  .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-content { text-align: center; }
+  .hero-title,
+  .hero-meta,
+  .hero-actions { justify-content: center; }
+  .hero-highlights { margin-inline: auto; }
+  .hero-poster-card { max-width: 300px; }
   .leadership-row  { grid-template-columns: repeat(2, 1fr); gap: 1.3rem; }
   .domains-grid    { grid-template-columns: repeat(3, 1fr); }
   .team-grid       { grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }

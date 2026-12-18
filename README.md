@@ -19,11 +19,14 @@ portfolio hackathon/
         ├── hero/
         │   └── campus.jpg              ← SLOT 01 · VITS campus photograph
         │
-        └── leadership/
-            ├── chairman.png            ← SLOT 02 · Dr. Lavu Rathaiah (Chairman)
-            ├── ceo.jpg                 ← SLOT 03 · Mr. Shravan Boyapati (CEO)
-            ├── principal.jpg           ← SLOT 04 · Dr. G. Durga Sukumar (Principal)
-            └── wpc-head.jpg            ← SLOT 05 · Dr. CH. Divya (Head, WPC)
+        ├── leadership/
+        │   ├── chairman.png            ← SLOT 02 · Dr. Lavu Rathaiah (Chairman)
+        │   ├── ceo.jpg                 ← SLOT 03 · Mr. Shravan Boyapati (CEO)
+        │   ├── principal.jpg           ← SLOT 04 · Dr. G. Durga Sukumar (Principal)
+        │   └── wpc-head.jpg            ← SLOT 05 · Dr. CH. Divya (Head, WPC)
+        │
+        └── poster/
+            └── vmirai-poster.jpg       ← Home page featured event poster
 ```
 
 ---

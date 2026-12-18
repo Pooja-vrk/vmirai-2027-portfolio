@@ -142,7 +142,49 @@
       </div>
     </div>
 
+    <div class="hero-visual">
+      <button
+        type="button"
+        class="hero-poster-card"
+        id="heroPosterBtn"
+        aria-label="Enlarge V-MIRAI 2027 event poster"
+      >
+        <img
+          src="assets/images/poster/vmirai-poster.jpg"
+          alt="V-MIRAI 2027 — National Level 24-Hour Women Hackathon Poster, Vignan Institute of Technology and Science"
+          width="704"
+          height="1024"
+          class="hero-poster-img"
+          fetchpriority="high"
+          loading="eager"
+        />
+        <span class="hpc-caption">
+          <span>V·MIRAI 2027</span>
+          <span class="hpc-action">Click to Enlarge</span>
+        </span>
+      </button>
+    </div>
+
   </div>
+
+  <dialog id="posterModal" class="poster-modal" aria-labelledby="posterModalTitle" closedby="any">
+    <div class="poster-modal-inner">
+      <div class="poster-modal-bar">
+        <h2 id="posterModalTitle" class="poster-modal-title">V-MIRAI 2027 — Event Poster</h2>
+        <form method="dialog">
+          <button type="submit" class="poster-modal-close" aria-label="Close full-size poster">Close</button>
+        </form>
+      </div>
+      <img
+        src="assets/images/poster/vmirai-poster.jpg"
+        alt="V-MIRAI 2027 Event Poster (Full Size)"
+        width="704"
+        height="1024"
+        class="poster-modal-img"
+        loading="lazy"
+      />
+    </div>
+  </dialog>
 
   <a href="#leadership" class="hero-scroll-cue" aria-label="Scroll to leadership section">
     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>

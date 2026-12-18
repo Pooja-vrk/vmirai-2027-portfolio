@@ -22,6 +22,7 @@
     initScrollReveal();
     initHeroImage();
     initImageFallbacks();
+    initPosterModal();
     initSmoothScroll();
   });
 
@@ -225,7 +226,21 @@
 
 
   /* ─────────────────────────────────────────────────────
-     7. SMOOTH SCROLL — offset for fixed navbar
+     7. POSTER MODAL — enlarge home page poster
+  ───────────────────────────────────────────────────── */
+  function initPosterModal() {
+    var openBtn = document.getElementById('heroPosterBtn');
+    var modal   = document.getElementById('posterModal');
+    if (!openBtn || !modal || typeof modal.showModal !== 'function') return;
+
+    openBtn.addEventListener('click', function () {
+      modal.showModal();
+    });
+  }
+
+
+  /* ─────────────────────────────────────────────────────
+     8. SMOOTH SCROLL — offset for fixed navbar
   ───────────────────────────────────────────────────── */
   function initSmoothScroll() {
     var NAV_OFFSET = 72; /* px — slightly more than nav height */
